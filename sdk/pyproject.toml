@@ -1,0 +1,135 @@
+[project]
+name = "tessera-search"
+version = "0.1.0"
+description = "Texture search SDK: a photo or text in, the closest PBR material out."
+readme = "README.md"
+requires-python = ">=3.13"
+
+# The base install is light on purpose: it is what a platform imports to read
+# the catalog and call a searcher. The HTTP server and the model stack are
+# extras, so neither is paid for by a caller that does not use it.
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "typer>=0.15",
+    # Vector search inside SQLite. Pinned exactly: it is pre-v1, and a minor
+    # release may change the on-disk format or the SQL surface.
+    "sqlite-vec==0.1.9",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    # Form and file parsing for POST /search, which takes an uploaded image.
+    "python-multipart>=0.0.20",
+]
+# **Torch is NOT listed.** It comes from the PyTorch index that matches the
+# host (CPU or a CUDA build), which pip's normal resolver cannot express. See
+# README.md, "Installing the model stack".
+models = [
+    "transformers>=4.49",
+    "safetensors>=0.5",
+    "huggingface-hub>=0.27",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "httpx>=0.28",
+    "ruff>=0.9",
+    "mypy>=1.14",
+]
+
+[project.scripts]
+tessera = "tessera.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tessera"]
+# The migrations are data the store reads at runtime, not source. Hatchling
+# ships every file under a listed package by default; this line says so out
+# loud, because without the .sql files a non-editable install imports cleanly
+# and has no schema. test_catalog_migrations checks they are found.
+artifacts = ["tessera/modules/catalog/helpers/migrations/*.sql"]
+
+# --------------------------------------------------------------------------
+# Lint and format. One style, not negotiable per file.
+# --------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import sorting
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "A",        # shadowed builtins
+    "C4",       # comprehensions
+    "SIM",      # simplify
+    "PTH",      # use pathlib
+    "RUF",      # ruff-specific
+    "D",        # docstrings - a stub's docstring is the spec it is coded against
+    "ANN",      # annotations
+]
+ignore = [
+    "D203",     # conflicts with D211
+    "D213",     # conflicts with D212
+    # Constructor arguments are documented in the class docstring under Args,
+    # which is what the Google convention asks for.
+    "D107",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests document themselves through their names; a docstring on every one is noise.
+"tests/*" = ["D100", "D103", "ANN401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# --------------------------------------------------------------------------
+# Types. No bare dict or Any in a signature.
+# --------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["tessera", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = true
+
+# The `models` extra, imported only inside the embedders. **`skip` as well as
+# `ignore_missing_imports`, and the difference matters:** the latter alone only
+# applies when the package is *absent*, so the gate passes on a machine without
+# the extra and fails on one that has it (`from_pretrained` is untyped). A gate
+# whose result depends on what happens to be installed is not a gate.
+[[tool.mypy.overrides]]
+module = ["torch.*", "transformers.*", "huggingface_hub.*", "safetensors.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# --------------------------------------------------------------------------
+# Tests. Offline, no weights. Real-weight tests carry the `models` marker and
+# are DESELECTED by default and run by name (`pytest -m models`), never
+# silently skipped.
+# --------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers -m 'not models'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "models: needs real weights in sdk/models/; run with `pytest -m models`",
+]

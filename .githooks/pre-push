@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs the four gates before every `git push`. A red gate refuses the push.
+#
+# Enable once per clone (git does not do this for you, on purpose: a cloned
+# repo must not be able to run code on your machine without you opting in):
+#
+#   git config core.hooksPath .githooks
+#
+# Skip it for one push, when you mean to: git push --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if command -v python >/dev/null 2>&1; then
+    PY=python
+elif command -v python3 >/dev/null 2>&1; then
+    PY=python3
+else
+    echo "pre-push: no python on PATH; cannot run the gates" >&2
+    exit 1
+fi
+
+exec "$PY" scripts/gates.py

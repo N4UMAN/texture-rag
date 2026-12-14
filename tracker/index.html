@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board</title>
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --panel: #ffffff;
+    --ink: #1b1b1a;
+    --muted: #6d6d68;
+    --line: #e2e2dd;
+    --accent: #3f6ad8;
+    --done: #2f8f5b;
+    --doing: #c47b12;
+    --blocked: #c0392b;
+    --parked: #8a8a84;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a;
+      --panel: #202024;
+      --ink: #e9e9e6;
+      --muted: #9a9a94;
+      --line: #32323a;
+      --accent: #7aa2f7;
+      --done: #56b686;
+      --doing: #e0a33c;
+      --blocked: #e06c5e;
+      --parked: #78787f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #202024; --ink: #e9e9e6; --muted: #9a9a94;
+    --line: #32323a; --accent: #7aa2f7; --done: #56b686; --doing: #e0a33c;
+    --blocked: #e06c5e; --parked: #78787f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 14px 16px 10px;
+  }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0 8px 0 0; letter-spacing: .2px; }
+  .totals { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .spacer { flex: 1 1 auto; }
+
+  button, select, input[type="search"], input[type="text"] {
+    font: inherit; color: inherit; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+  button.ghost:hover { color: var(--ink); background: var(--panel); border-color: var(--line); }
+
+  .topbar { display: flex; gap: 8px; align-items: center; width: 100%; margin-top: 8px; }
+  #search { flex: 0 1 260px; }
+  .hint { color: var(--doing); font-size: 12px; }
+
+  main { padding: 16px; max-width: 1000px; margin: 0 auto; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); margin: 0 0 12px; overflow: hidden;
+  }
+  .card.dragging { opacity: .45; }
+  .card.status-done .card-title { color: var(--muted); }
+  .card-head { display: flex; gap: 8px; align-items: center; padding: 10px 10px 10px 6px; }
+  .grip {
+    cursor: grab; color: var(--muted); padding: 0 4px; user-select: none;
+    font-size: 15px; line-height: 1;
+  }
+  .grip[aria-disabled="true"] { cursor: not-allowed; opacity: .3; }
+  .seq {
+    color: var(--muted); font-size: 12px; min-width: 18px; text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-title {
+    flex: 1 1 auto; font-weight: 600; font-size: 15px; background: transparent;
+    border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; min-width: 120px;
+  }
+  .card-title:hover { border-color: var(--line); }
+  .card-title:focus { border-color: var(--accent); outline: none; background: var(--bg); }
+
+  .meter { width: 92px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .meter > i { display: block; height: 100%; background: var(--done); }
+  .count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; min-width: 38px; }
+
+  select.status { font-size: 12px; padding: 3px 6px; }
+  select.status[data-v="active"]  { color: var(--doing); }
+  select.status[data-v="blocked"] { color: var(--blocked); }
+  select.status[data-v="done"]    { color: var(--done); }
+  select.status[data-v="parked"]  { color: var(--parked); }
+
+  .card-note {
+    width: 100%; background: transparent; border: none; border-top: 1px dashed var(--line);
+    padding: 6px 12px 8px 34px; color: var(--muted); font-size: 13px;
+  }
+  .card-note:focus { outline: none; background: var(--bg); color: var(--ink); }
+
+  ul.tasks { list-style: none; margin: 0; padding: 2px 10px 2px 8px; }
+  ul.tasks.empty { padding: 0; }
+  ul.tasks.drop-target { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+  li.task {
+    display: flex; gap: 6px; align-items: center; padding: 2px 4px;
+    border-radius: 6px;
+  }
+  li.task:hover { background: var(--bg); }
+  li.task.dragging { opacity: .4; }
+  li.task .t-title {
+    flex: 1 1 auto; background: transparent; border: 1px solid transparent;
+    border-radius: 6px; padding: 3px 6px; min-width: 80px;
+  }
+  li.task .t-title:hover { border-color: var(--line); }
+  li.task .t-title:focus { border-color: var(--accent); outline: none; background: var(--panel); }
+  li.task.done .t-title { text-decoration: line-through; color: var(--muted); }
+  li.task.doing .t-title { color: var(--doing); }
+  li.task.blocked .t-title { color: var(--blocked); }
+  li.task .id { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .chip {
+    font-size: 10px; letter-spacing: .4px; text-transform: uppercase;
+    border: 1px solid var(--line); border-radius: 20px; padding: 1px 7px; color: var(--muted);
+    background: transparent;
+  }
+  .chip[data-v="doing"]   { color: var(--doing); border-color: var(--doing); }
+  .chip[data-v="blocked"] { color: var(--blocked); border-color: var(--blocked); }
+  .chip[data-v="done"]    { color: var(--done); border-color: var(--done); }
+
+  .rowbtns { display: flex; gap: 2px; opacity: 0; transition: opacity .12s; }
+  li.task:hover .rowbtns, .card-head:hover .rowbtns, .rowbtns:focus-within { opacity: 1; }
+  .rowbtns button { padding: 1px 6px; font-size: 12px; background: transparent; border-color: transparent; color: var(--muted); }
+  .rowbtns button:hover { color: var(--ink); border-color: var(--line); }
+  .rowbtns button.danger:hover { color: #fff; background: var(--blocked); border-color: var(--blocked); }
+
+  form.add-task { display: flex; gap: 6px; padding: 4px 10px 10px 30px; }
+  form.add-task input { flex: 1 1 auto; border-style: dashed; }
+  form.add-task input:focus { border-style: solid; border-color: var(--accent); outline: none; }
+
+  .collapsed ul.tasks, .collapsed form.add-task, .collapsed .card-note { display: none; }
+
+  #activity { margin: 22px 0 60px; color: var(--muted); font-size: 12.5px; }
+  #activity summary { cursor: pointer; }
+  #activity ol { list-style: none; padding: 8px 0 0; margin: 0; }
+  #activity li { padding: 2px 0; border-bottom: 1px solid var(--line); }
+  #activity .when { font-variant-numeric: tabular-nums; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+    background: var(--blocked); color: #fff; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50;
+  }
+  #toast.show { opacity: 1; }
+  .empty-state { color: var(--muted); text-align: center; padding: 50px 10px; }
+  @media (max-width: 620px) {
+    .meter, .seq { display: none; }
+    main { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <h1>Board</h1>
+    <div class="meter" style="width:180px"><i id="overall-bar"></i></div>
+    <span class="totals" id="overall"></span>
+    <span class="spacer"></span>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="topbar">
+    <input type="search" id="search" placeholder="filter&hellip;" autocomplete="off">
+    <label class="totals"><input type="checkbox" id="hide-done"> hide done tasks</label>
+    <span class="spacer"></span>
+    <button id="add-feature" class="primary">+ Feature</button>
+    <button id="export" class="ghost" title="write board.md and board.json beside the database">Export</button>
+    <button id="theme" class="ghost" title="light / dark">&#9681;</button>
+  </div>
+</header>
+
+<main>
+  <div id="board"></div>
+  <details id="activity">
+    <summary>Recent changes</summary>
+    <ol id="activity-list"></ol>
+  </details>
+</main>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const boardEl = $("#board");
+
+let board = { features: [], totals: {} };
+let dragKind = null;       // "task" | "feature" | null
+let suppressPoll = false;  // true while a field is focused or a drag is live
+
+/* ---------- tiny helpers ---------- */
+
+function el(tag, props = {}, kids = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === undefined) continue;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k === "value") node.value = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const kid of [].concat(kids)) if (kid) node.append(kid);
+  return node;
+}
+
+let toastTimer;
+function toast(message) {
+  const t = $("#toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+function store(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem("tracker." + key);
+    localStorage.setItem("tracker." + key, value);
+  } catch (e) { /* private window, blocked storage: the page still works */ }
+  return null;
+}
+
+async function api(method, path, body) {
+  let res, data;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    data = await res.json().catch(() => ({}));
+  } catch (e) {
+    toast("server unreachable - is serve.py still running?");
+    throw e;
+  }
+  if (!res.ok) { toast(data.error || res.statusText); throw new Error(data.error || res.statusText); }
+  return data;
+}
+
+/* ---------- state ---------- */
+
+const filterText = () => $("#search").value.trim().toLowerCase();
+const hideDone = () => $("#hide-done").checked;
+const filtering = () => filterText() !== "" || hideDone();
+
+const collapsed = new Set(JSON.parse(store("collapsed") || "[]"));
+function toggleCollapsed(id) {
+  collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
+  store("collapsed", JSON.stringify([...collapsed]));
+}
+
+function findFeature(id) { return board.features.find(f => f.id === id); }
+
+async function refresh() {
+  board = await api("GET", "/api/board");
+  draw();
+}
+
+/* ---------- drawing ---------- */
+
+function draw() {
+  const q = filterText();
+  const totals = board.totals;
+  $("#overall").textContent =
+    `${totals.tasks_done}/${totals.tasks} tasks · ${totals.features} features` +
+    (totals.tasks_doing ? ` · ${totals.tasks_doing} in progress` : "") +
+    (totals.tasks_blocked ? ` · ${totals.tasks_blocked} blocked` : "");
+  $("#overall-bar").style.width =
+    totals.tasks ? (100 * totals.tasks_done / totals.tasks).toFixed(1) + "%" : "0%";
+  $("#hint").textContent = filtering() ? "drag is off while filtered — use ↑↓" : "";
+
+  boardEl.textContent = "";
+  const visible = board.features.filter(f =>
+    !q || f.title.toLowerCase().includes(q) || f.notes.toLowerCase().includes(q) ||
+    f.tasks.some(t => t.title.toLowerCase().includes(q))
+  );
+  if (!visible.length) {
+    boardEl.append(el("div", { class: "empty-state", text:
+      board.features.length ? "Nothing matches that filter." : "No features yet. Add one." }));
+    return;
+  }
+  visible.forEach(f => boardEl.append(drawFeature(f, q)));
+}
+
+function drawFeature(f, q) {
+  const card = el("section", {
+    class: "card status-" + f.status + (collapsed.has(f.id) ? " collapsed" : ""),
+    "data-id": f.id,
+  });
+
+  const grip = el("span", {
+    class: "grip", text: "≡", title: filtering() ? "reordering is off while filtered" : "drag to reorder",
+    "aria-disabled": filtering() ? "true" : "false",
+  });
+  if (!filtering()) {
+    grip.addEventListener("mousedown", () => { card.draggable = true; });
+    grip.addEventListener("mouseup", () => { card.draggable = false; });
+  }
+
+  const title = el("input", { class: "card-title", type: "text", value: f.title });
+  title.addEventListener("change", () => save("features", f.id, { title: title.value }));
+  title.addEventListener("focus", () => { suppressPoll = true; });
+  title.addEventListener("blur", () => { suppressPoll = false; });
+
+  const pct = f.task_count ? (100 * f.done_count / f.task_count) : 0;
+  const meter = el("div", { class: "meter" }, el("i", { style: `width:${pct.toFixed(1)}%` }));
+
+  const status = el("select", { class: "status", "data-v": f.status });
+  ["planned", "active", "blocked", "done", "parked"].forEach(s =>
+    status.append(el("option", { value: s, text: s, ...(s === f.status ? { selected: "" } : {}) })));
+  status.addEventListener("change", () => save("features", f.id, { status: status.value }));
+
+  const btns = el("div", { class: "rowbtns" }, [
+    el("button", { text: "↑", title: "move card up", onclick: () => nudgeFeature(f.id, -1) }),
+    el("button", { text: "↓", title: "move card down", onclick: () => nudgeFeature(f.id, +1) }),
+    el("button", { class: "danger", text: "✕", title: "delete card and its tasks",
+      onclick: () => removeFeature(f) }),
+  ]);
+
+  card.append(el("div", { class: "card-head" }, [
+    grip,
+    el("span", { class: "seq", text: "#" + f.id }),
+    title,
+    el("span", { class: "count", text: `${f.done_count}/${f.task_count}` }),
+    meter,
+    status,
+    el("button", {
+      class: "ghost", text: collapsed.has(f.id) ? "▸" : "▾", title: "collapse",
+      onclick: () => { toggleCollapsed(f.id); draw(); },
+    }),
+    btns,
+  ]));
+
+  const note = el("input", {
+    class: "card-note", type: "text", value: f.notes, placeholder: "note…",
+  });
+  note.addEventListener("change", () => save("features", f.id, { notes: note.value }));
+  note.addEventListener("focus", () => { suppressPoll = true; });
+  note.addEventListener("blur", () => { suppressPoll = false; });
+  card.append(note);
+
+  let tasks = f.tasks;
+  if (hideDone()) tasks = tasks.filter(t => t.status !== "done");
+  if (q) {
+    const hit = f.title.toLowerCase().includes(q) || f.notes.toLowerCase().includes(q);
+    if (!hit) tasks = tasks.filter(t => t.title.toLowerCase().includes(q));
+  }
+  const list = el("ul", { class: "tasks" + (tasks.length ? "" : " empty"), "data-feature": f.id });
+  tasks.forEach(t => list.append(drawTask(t, f)));
+  card.append(list);
+
+  const form = el("form", { class: "add-task" });
+  const input = el("input", { type: "text", placeholder: "+ task", autocomplete: "off" });
+  input.addEventListener("focus", () => { suppressPoll = true; });
+  input.addEventListener("blur", () => { suppressPoll = false; });
+  form.append(input);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const value = input.value.trim();
+    if (!value) return;
+    input.value = "";
+    await api("POST", `/api/features/${f.id}/tasks`, { title: value });
+    await refresh();
+    const again = boardEl.querySelector(`.card[data-id="${f.id}"] form.add-task input`);
+    if (again) again.focus();
+  });
+  card.append(form);
+
+  return card;
+}
+
+function drawTask(t, f) {
+  const li = el("li", { class: "task " + t.status, "data-id": t.id, draggable: !filtering() });
+
+  const box = el("input", { type: "checkbox" });
+  box.checked = t.status === "done";
+  box.addEventListener("change", () =>
+    save("tasks", t.id, { status: box.checked ? "done" : "todo" }));
+
+  const title = el("input", { class: "t-title", type: "text", value: t.title });
+  title.addEventListener("change", () => save("tasks", t.id, { title: title.value }));
+  title.addEventListener("focus", () => { suppressPoll = true; });
+  title.addEventListener("blur", () => { suppressPoll = false; });
+
+  const cycle = { todo: "doing", doing: "blocked", blocked: "todo", done: "todo" };
+  const chip = el("button", {
+    class: "chip", "data-v": t.status, text: t.status,
+    title: "click: todo → doing → blocked",
+    onclick: () => save("tasks", t.id, { status: cycle[t.status] }),
+  });
+
+  const btns = el("div", { class: "rowbtns" }, [
+    el("button", { text: "↑", title: "move up", onclick: () => nudgeTask(f, t.id, -1) }),
+    el("button", { text: "↓", title: "move down", onclick: () => nudgeTask(f, t.id, +1) }),
+    el("button", { class: "danger", text: "✕", title: "delete task",
+      onclick: async () => {
+        if (!confirm(`Delete task "${t.title}"?`)) return;
+        await api("DELETE", `/api/tasks/${t.id}`);
+        await refresh();
+      } }),
+  ]);
+
+  li.append(
+    el("span", { class: "grip", text: "≡", "aria-disabled": filtering() ? "true" : "false" }),
+    box,
+    el("span", { class: "id", text: "#" + t.id }),
+    title,
+    chip,
+    btns,
+  );
+  return li;
+}
+
+/* ---------- mutations ---------- */
+
+async function save(kind, id, fields) {
+  await api("PATCH", `/api/${kind}/${id}`, fields);
+  await refresh();
+}
+
+async function removeFeature(f) {
+  const warning = f.task_count
+    ? `Delete "${f.title}" and its ${f.task_count} task(s)?`
+    : `Delete "${f.title}"?`;
+  if (!confirm(warning)) return;
+  await api("DELETE", `/api/features/${f.id}`);
+  await refresh();
+}
+
+/* Arrows move within the full model list, so they stay correct while filtered. */
+async function nudgeFeature(id, delta) {
+  const ids = board.features.map(f => f.id);
+  const i = ids.indexOf(id), j = i + delta;
+  if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  await api("POST", "/api/features/order", { ids });
+  await refresh();
+}
+
+async function nudgeTask(f, id, delta) {
+  const ids = f.tasks.map(t => t.id);
+  const i = ids.indexOf(id), j = i + delta;
+  if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  await api("POST", `/api/features/${f.id}/tasks/order`, { ids });
+  await refresh();
+}
+
+/* ---------- drag and drop ---------- */
+
+function afterElement(container, y, selector) {
+  const items = [...container.querySelectorAll(selector + ":not(.dragging)")];
+  return items.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    return offset < 0 && offset > closest.offset ? { offset, node: child } : closest;
+  }, { offset: Number.NEGATIVE_INFINITY, node: null }).node;
+}
+
+document.addEventListener("dragstart", (e) => {
+  const li = e.target.closest ? e.target.closest("li.task") : null;
+  const card = e.target.closest ? e.target.closest("section.card") : null;
+  if (li) { dragKind = "task"; li.classList.add("dragging"); }
+  else if (card) { dragKind = "feature"; card.classList.add("dragging"); }
+  else return;
+  suppressPoll = true;
+  e.dataTransfer.effectAllowed = "move";
+  e.dataTransfer.setData("text/plain", "");
+});
+
+document.addEventListener("dragover", (e) => {
+  if (!dragKind) return;
+  e.preventDefault();
+  if (dragKind === "task") {
+    const list = e.target.closest ? e.target.closest("ul.tasks") : null;
+    if (!list) return;
+    const dragging = document.querySelector("li.task.dragging");
+    if (!dragging) return;
+    const after = afterElement(list, e.clientY, "li.task");
+    after ? list.insertBefore(dragging, after) : list.append(dragging);
+  } else {
+    const dragging = document.querySelector("section.card.dragging");
+    if (!dragging) return;
+    const after = afterElement(boardEl, e.clientY, "section.card");
+    after ? boardEl.insertBefore(dragging, after) : boardEl.append(dragging);
+  }
+});
+
+document.addEventListener("dragend", async (e) => {
+  const kind = dragKind;
+  dragKind = null;
+  suppressPoll = false;
+  document.querySelectorAll(".dragging").forEach(n => n.classList.remove("dragging"));
+  document.querySelectorAll("section.card").forEach(n => { n.draggable = false; });
+  if (!kind) return;
+  try {
+    if (kind === "feature") {
+      const ids = [...boardEl.querySelectorAll("section.card")].map(n => Number(n.dataset.id));
+      await api("POST", "/api/features/order", { ids });
+    } else {
+      const li = e.target.closest("li.task");
+      if (!li) return;
+      const list = li.parentElement;
+      const fid = Number(list.dataset.feature);
+      const tid = Number(li.dataset.id);
+      const model = board.features.flatMap(f => f.tasks).find(t => t.id === tid);
+      if (model && model.feature_id !== fid) {
+        await api("PATCH", `/api/tasks/${tid}`, { feature_id: fid });
+      }
+      const ids = [...list.querySelectorAll("li.task")].map(n => Number(n.dataset.id));
+      await api("POST", `/api/features/${fid}/tasks/order`, { ids });
+    }
+  } finally {
+    await refresh();
+  }
+});
+
+/* ---------- header controls ---------- */
+
+$("#add-feature").addEventListener("click", async () => {
+  const title = prompt("Feature name");
+  if (!title || !title.trim()) return;
+  await api("POST", "/api/features", { title: title.trim() });
+  await refresh();
+});
+
+$("#export").addEventListener("click", async () => {
+  const out = await api("POST", "/api/export", {});
+  toast("wrote " + out.written.map(p => p.split(/[\\/]/).pop()).join(" and "));
+});
+
+$("#search").addEventListener("input", draw);
+$("#search").addEventListener("focus", () => { suppressPoll = true; });
+$("#search").addEventListener("blur", () => { suppressPoll = false; });
+
+const hideBox = $("#hide-done");
+hideBox.checked = store("hideDone") === "1";
+hideBox.addEventListener("change", () => { store("hideDone", hideBox.checked ? "1" : "0"); draw(); });
+
+$("#theme").addEventListener("click", () => {
+  const now = document.documentElement.getAttribute("data-theme");
+  const next = now === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  store("theme", next);
+});
+const savedTheme = store("theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+$("#activity").addEventListener("toggle", async (e) => {
+  if (!e.target.open) return;
+  const { activity } = await api("GET", "/api/activity");
+  const list = $("#activity-list");
+  list.textContent = "";
+  activity.forEach(a => list.append(el("li", {}, [
+    // Stored in UTC; shown in the reader's own clock, which is what they think in.
+    el("span", { class: "when", text: new Date(a.at).toLocaleString() }),
+    el("span", { text: `  ${a.actor}  ${a.what}` }),
+  ])));
+});
+
+/* Poll, so that what the agent changes on the command line shows up here.
+   Held off while something is focused or dragged, so it never eats a keystroke. */
+setInterval(() => {
+  if (suppressPoll || document.hidden) return;
+  if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  refresh().catch(() => {});
+}, 5000);
+
+refresh().catch(() => {});
+</script>
+</body>
+</html>

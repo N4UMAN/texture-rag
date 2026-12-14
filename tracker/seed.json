@@ -1,0 +1,39 @@
+{
+  "_comment": "Initial board from the build plan, 2026-12-10. Load with: python tracker/track.py import tracker/seed.json --replace --yes",
+  "features": [
+    {"title": "Phase 0 - setup", "status": "active", "notes": "Skeleton passes four gates.", "tasks": [
+      {"title": "Scaffold the repo from SETUP brief", "status": "doing"},
+      {"title": "Four gates clean on the empty skeleton", "status": "todo"},
+      {"title": "Fetch DINOv2-S and SigLIP 2 weights", "status": "todo"},
+      {"title": "Download 50 ambientCG materials into data/libraries/ambientcg", "status": "todo"}]},
+    {"title": "Phase 1 - baseline retrieval", "status": "planned", "notes": "", "tasks": [
+      {"title": "AmbientCgReader: materials, maps, previews into the catalog", "status": "todo"},
+      {"title": "Use shipped previews as the gallery; Blender spheres only if they disappoint", "status": "todo"},
+      {"title": "DinoV2Embedder on CPU; embed every preview", "status": "todo"},
+      {"title": "NumpyExactIndex: brute-force cosine top-k", "status": "todo"},
+      {"title": "CLI search prints the top 5", "status": "todo"},
+      {"title": "10 phone photos queried; failures written down", "status": "todo"}]},
+    {"title": "Phase 2 - evaluation harness", "status": "planned", "notes": "", "tasks": [
+      {"title": "Label 50-100 real photos with their correct material", "status": "todo"},
+      {"title": "Recall@1 and recall@5 from one command, into docs/measurements", "status": "todo"},
+      {"title": "Optional: synthetic queries from Blender renders under several HDRIs", "status": "todo"}]},
+    {"title": "Phase 3 - hybrid search", "status": "planned", "notes": "Measure each change alone.", "tasks": [
+      {"title": "Siglip2Embedder: image and text; text queries work", "status": "todo"},
+      {"title": "Score fusion of DINOv2 and SigLIP 2", "status": "todo"},
+      {"title": "Colour rerank on Lab histograms", "status": "todo"},
+      {"title": "Query crop plus multi-scale crops", "status": "todo"},
+      {"title": "sqlite-vec once the gallery passes ~50k previews", "status": "todo"}]},
+    {"title": "Phase 4 - FastAPI test server", "status": "planned", "notes": "", "tasks": [
+      {"title": "POST /search and GET /materials/{id}", "status": "todo"},
+      {"title": "POST /index to ingest a library folder", "status": "todo"},
+      {"title": "Dockerfile for the server", "status": "todo"}]},
+    {"title": "Phase 5 - generation", "status": "planned", "notes": "Adds the generate module and the [gen] extra.", "tasks": [
+      {"title": "Confidence gate: below threshold, generate", "status": "todo"},
+      {"title": "Weight loader: safetensors, pt, GGUF, ONNX", "status": "todo"},
+      {"title": "Tileable albedo from the query crop, then deterministic maps", "status": "todo"},
+      {"title": "Generated materials saved with a Generation row and re-indexed", "status": "todo"}]},
+    {"title": "Phase 6 - portfolio", "status": "planned", "notes": "", "tasks": [
+      {"title": "README with the eval chart: DINOv2 alone vs the hybrid pipeline", "status": "todo"},
+      {"title": "Demo video: photo, match, generated fallback", "status": "todo"}]}
+  ]
+}

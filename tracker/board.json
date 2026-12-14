@@ -1,0 +1,401 @@
+{
+  "features": [
+    {
+      "id": 1,
+      "title": "Phase 0 - setup",
+      "notes": "Skeleton passes four gates.",
+      "status": "done",
+      "position": 1,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T17:45:38+00:00",
+      "tasks": [
+        {
+          "id": 1,
+          "feature_id": 1,
+          "title": "Scaffold the repo from SETUP brief",
+          "notes": "",
+          "status": "done",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": "2026-12-13T15:54:00+00:00"
+        },
+        {
+          "id": 2,
+          "feature_id": 1,
+          "title": "Four gates clean on the empty skeleton",
+          "notes": "",
+          "status": "done",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": "2026-12-13T15:54:00+00:00"
+        },
+        {
+          "id": 3,
+          "feature_id": 1,
+          "title": "Fetch DINOv2-S and SigLIP 2 weights",
+          "notes": "",
+          "status": "done",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T17:01:22+00:00",
+          "done_at": "2026-12-13T17:01:22+00:00"
+        },
+        {
+          "id": 4,
+          "feature_id": 1,
+          "title": "Download 50 ambientCG materials into data/libraries/ambientcg",
+          "notes": "",
+          "status": "done",
+          "position": 4,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T17:45:38+00:00",
+          "done_at": "2026-12-13T17:45:38+00:00"
+        }
+      ],
+      "done_count": 4,
+      "task_count": 4
+    },
+    {
+      "id": 2,
+      "title": "Phase 1 - baseline retrieval",
+      "notes": "",
+      "status": "active",
+      "position": 2,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T17:45:38+00:00",
+      "tasks": [
+        {
+          "id": 5,
+          "feature_id": 2,
+          "title": "AmbientCgReader: materials, maps, previews into the catalog",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 6,
+          "feature_id": 2,
+          "title": "Use shipped previews as the gallery; Blender spheres only if they disappoint",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 7,
+          "feature_id": 2,
+          "title": "DinoV2Embedder on CPU; embed every preview",
+          "notes": "",
+          "status": "todo",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 8,
+          "feature_id": 2,
+          "title": "NumpyExactIndex: brute-force cosine top-k",
+          "notes": "",
+          "status": "todo",
+          "position": 4,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 9,
+          "feature_id": 2,
+          "title": "CLI search prints the top 5",
+          "notes": "",
+          "status": "todo",
+          "position": 5,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 10,
+          "feature_id": 2,
+          "title": "10 phone photos queried; failures written down",
+          "notes": "",
+          "status": "todo",
+          "position": 6,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 6
+    },
+    {
+      "id": 3,
+      "title": "Phase 2 - evaluation harness",
+      "notes": "",
+      "status": "planned",
+      "position": 3,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T15:54:00+00:00",
+      "tasks": [
+        {
+          "id": 11,
+          "feature_id": 3,
+          "title": "Label 50-100 real photos with their correct material",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 12,
+          "feature_id": 3,
+          "title": "Recall@1 and recall@5 from one command, into docs/measurements",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 13,
+          "feature_id": 3,
+          "title": "Optional: synthetic queries from Blender renders under several HDRIs",
+          "notes": "",
+          "status": "todo",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 3
+    },
+    {
+      "id": 4,
+      "title": "Phase 3 - hybrid search",
+      "notes": "Measure each change alone.",
+      "status": "planned",
+      "position": 4,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T15:54:00+00:00",
+      "tasks": [
+        {
+          "id": 14,
+          "feature_id": 4,
+          "title": "Siglip2Embedder: image and text; text queries work",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 15,
+          "feature_id": 4,
+          "title": "Score fusion of DINOv2 and SigLIP 2",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 16,
+          "feature_id": 4,
+          "title": "Colour rerank on Lab histograms",
+          "notes": "",
+          "status": "todo",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 17,
+          "feature_id": 4,
+          "title": "Query crop plus multi-scale crops",
+          "notes": "",
+          "status": "todo",
+          "position": 4,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 18,
+          "feature_id": 4,
+          "title": "sqlite-vec once the gallery passes ~50k previews",
+          "notes": "",
+          "status": "todo",
+          "position": 5,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 5
+    },
+    {
+      "id": 5,
+      "title": "Phase 4 - FastAPI test server",
+      "notes": "",
+      "status": "planned",
+      "position": 5,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T15:54:00+00:00",
+      "tasks": [
+        {
+          "id": 19,
+          "feature_id": 5,
+          "title": "POST /search and GET /materials/{id}",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 20,
+          "feature_id": 5,
+          "title": "POST /index to ingest a library folder",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 21,
+          "feature_id": 5,
+          "title": "Dockerfile for the server",
+          "notes": "",
+          "status": "todo",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 3
+    },
+    {
+      "id": 6,
+      "title": "Phase 5 - generation",
+      "notes": "Adds the generate module and the [gen] extra.",
+      "status": "planned",
+      "position": 6,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T15:54:00+00:00",
+      "tasks": [
+        {
+          "id": 22,
+          "feature_id": 6,
+          "title": "Confidence gate: below threshold, generate",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 23,
+          "feature_id": 6,
+          "title": "Weight loader: safetensors, pt, GGUF, ONNX",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 24,
+          "feature_id": 6,
+          "title": "Tileable albedo from the query crop, then deterministic maps",
+          "notes": "",
+          "status": "todo",
+          "position": 3,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 25,
+          "feature_id": 6,
+          "title": "Generated materials saved with a Generation row and re-indexed",
+          "notes": "",
+          "status": "todo",
+          "position": 4,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 4
+    },
+    {
+      "id": 7,
+      "title": "Phase 6 - portfolio",
+      "notes": "",
+      "status": "planned",
+      "position": 7,
+      "created_at": "2026-12-13T15:54:00+00:00",
+      "updated_at": "2026-12-13T15:54:00+00:00",
+      "tasks": [
+        {
+          "id": 26,
+          "feature_id": 7,
+          "title": "README with the eval chart: DINOv2 alone vs the hybrid pipeline",
+          "notes": "",
+          "status": "todo",
+          "position": 1,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        },
+        {
+          "id": 27,
+          "feature_id": 7,
+          "title": "Demo video: photo, match, generated fallback",
+          "notes": "",
+          "status": "todo",
+          "position": 2,
+          "created_at": "2026-12-13T15:54:00+00:00",
+          "updated_at": "2026-12-13T15:54:00+00:00",
+          "done_at": null
+        }
+      ],
+      "done_count": 0,
+      "task_count": 2
+    }
+  ],
+  "totals": {
+    "features": 7,
+    "features_done": 1,
+    "tasks": 27,
+    "tasks_done": 4,
+    "tasks_doing": 0,
+    "tasks_blocked": 0
+  },
+  "generated_at": "2026-12-13T17:45:39+00:00"
+}

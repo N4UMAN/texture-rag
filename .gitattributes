@@ -1,0 +1,20 @@
+# What lands in the WORKING TREE, which is what `docker build` copies.
+#
+# **Added 2026-09-29, after a worker that would not start.** The error was
+# `exec /usr/local/bin/entrypoint.sh: no such file or directory` for a file that
+# was demonstrably there, `chmod +x`, and named correctly in both Dockerfiles.
+#
+# The missing file was the **interpreter**. `core.autocrlf=true` checks a script
+# out with CRLF, so the shebang reads `#!/bin/sh\r`, and the kernel goes looking
+# for an executable literally named `/bin/sh\r`. ENOENT, reported against the
+# script rather than against the shebang -- which is why the message points at
+# the wrong file and the file it points at looks fine.
+#
+# Git had it right all along: the blob in the index is LF (`git ls-files --eol`
+# says `i/lf w/crlf`). Only the checkout was wrong, so this breaks on Windows
+# and nowhere else -- and `COPY` takes the working tree, not the index.
+#
+# `eol=lf` is therefore the fix, and stripping CR in the Dockerfile is not: that
+# patches one file at build time and leaves the next script to rediscover this.
+* text=auto
+*.sh text eol=lf

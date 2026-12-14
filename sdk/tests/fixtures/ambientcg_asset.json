@@ -1,0 +1,106 @@
+{
+  "id": "Concrete049",
+  "title": "Concrete 049",
+  "tags": [
+    "049",
+    "49",
+    "asphalt",
+    "concrete",
+    "concrete049",
+    "pebbles",
+    "stones"
+  ],
+  "maps": [
+    "color",
+    "displacement",
+    "normal",
+    "roughness",
+    "ambient-occlusion"
+  ],
+  "downloads": [
+    {
+      "attributes": "1K-JPG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_1K-JPG.zip",
+      "size": 10406004
+    },
+    {
+      "attributes": "2K-JPG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+      "size": 36432631
+    },
+    {
+      "attributes": "4K-JPG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_4K-JPG.zip",
+      "size": 131410218
+    },
+    {
+      "attributes": "8K-JPG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_8K-JPG.zip",
+      "size": 471858618
+    },
+    {
+      "attributes": "1K-PNG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_1K-PNG.zip",
+      "size": 20841602
+    },
+    {
+      "attributes": "2K-PNG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_2K-PNG.zip",
+      "size": 77792375
+    },
+    {
+      "attributes": "4K-PNG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_4K-PNG.zip",
+      "size": 298063378
+    },
+    {
+      "attributes": "8K-PNG",
+      "extension": "zip",
+      "url": "https://ambientcg.com/get?file=Concrete049_8K-PNG.zip",
+      "size": 1153782498
+    }
+  ],
+  "previews": [
+    {
+      "type": "pbr-one-material-shading",
+      "url": "https://releases.pbr.one/main/material-shading.html#normal_type=directx&color_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Color.jpg?66992&displacement_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Displacement.jpg?9607&normal_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_NormalDX.jpg?81429&roughness_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Roughness.jpg?99207&ambientocclusion_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_AmbientOcclusion.jpg?38740"
+    },
+    {
+      "type": "pbr-one-material-maps",
+      "url": "https://releases.pbr.one/main/texture-tiling.html#texture_url=https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Color.jpg?46462,https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Displacement.jpg?87750,https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_NormalDX.jpg?10243,https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_Roughness.jpg?84737,https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Concrete049/Concrete049_SQ_AmbientOcclusion.jpg?83644&texture_name=Color,Displacement,Normal,Roughness,Ambient Occlusion"
+    }
+  ],
+  "thumbnails": {
+    "64-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-PNG/Concrete049.png",
+    "128-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-PNG/Concrete049.png",
+    "256-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Concrete049.png",
+    "512-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-PNG/Concrete049.png",
+    "1024-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/1024-PNG/Concrete049.png",
+    "2048-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-PNG/Concrete049.png",
+    "64-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-JPG-FFFFFF/Concrete049.jpg",
+    "128-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-JPG-FFFFFF/Concrete049.jpg",
+    "256-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-JPG-FFFFFF/Concrete049.jpg",
+    "512-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-FFFFFF/Concrete049.jpg",
+    "1024-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/1024-JPG-FFFFFF/Concrete049.jpg",
+    "2048-JPG-FFFFFF": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-JPG-FFFFFF/Concrete049.jpg",
+    "64-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-JPG-242424/Concrete049.jpg",
+    "128-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-JPG-242424/Concrete049.jpg",
+    "256-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-JPG-242424/Concrete049.jpg",
+    "512-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-JPG-242424/Concrete049.jpg",
+    "1024-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/1024-JPG-242424/Concrete049.jpg",
+    "2048-JPG-242424": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-JPG-242424/Concrete049.jpg",
+    "64-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-WEBP/Concrete049.webp",
+    "128-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-WEBP/Concrete049.webp",
+    "256-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-WEBP/Concrete049.webp",
+    "512-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-WEBP/Concrete049.webp",
+    "1024-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/1024-WEBP/Concrete049.webp",
+    "2048-WEBP": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Concrete049.webp"
+  }
+}
